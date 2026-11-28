@@ -114,7 +114,8 @@ static void setupStepperIdle() {
 	engineConfiguration->idle.stepperDirectionPin = Gpio::B7;
 	engineConfiguration->stepperDirectionPinMode = OM_DEFAULT;
 	engineConfiguration->stepperEnablePin = Gpio::B8;
-	engineConfiguration->stepperEnablePinMode = OM_INVERTED;
+	// StepDirectionStepper drives logical low during STEP. PB8 connects directly to the driver.
+	engineConfiguration->stepperEnablePinMode = OM_DEFAULT;
 	engineConfiguration->idleStepperReactionTime = 3.0f;
 	engineConfiguration->idleStepperTotalSteps = 150;
 }
